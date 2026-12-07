@@ -308,7 +308,7 @@ function back(){
 function niceStep(v){ var p=Math.pow(10,Math.floor(Math.log10(v))); var n=v/p; var s=n<=1?1:n<=2?2:n<=5?5:10; return s*p; }
 function curveSvg(w, q, e){
   var W=660,H=210,ml=52,mr=14,mt=12,mb=26;
-  var maxE=60, maxD=w.hi*Math.pow(1.07,maxE);
+  var maxE=70, maxD=w.hi*Math.pow(1.07,maxE);
   function X(x){ return ml + (x/maxE)*(W-ml-mr); }
   function Y(d){ return mt + (1-d/maxD)*(H-mt-mb); }
   var pts=[];
@@ -320,7 +320,7 @@ function curveSvg(w, q, e){
     s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y+'" y2="'+y+'" stroke="currentColor" stroke-opacity=".12"/>';
     s+='<text x="'+(ml-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="currentColor" fill-opacity=".55">'+Math.round(tv/1000)+'k</text>';
   });
-  [0,10,20,30,40,50,60].forEach(function(x){
+  [0,10,20,30,40,50,60,70].forEach(function(x){
     s+='<text x="'+X(x)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".55">'+x+'</text>';
   });
   s+='<polyline fill="none" stroke="var(--accent)" stroke-width="2" points="'+pts.join(' ')+'"/>';
@@ -504,7 +504,7 @@ function renderDetail(){
     h+='<h2>옵션 계산기 — 품질 × 강화</h2>';
     h+='<div class="calc">';
     h+='<div class="sl"><label>품질</label><input type="range" id="rq" min="0" max="100" value="'+state.q+'"><output id="oq">'+state.q+'</output></div>';
-    h+='<div class="sl"><label>강화</label><input type="range" id="re" min="0" max="60" value="'+state.e+'"><output id="oe">+'+state.e+'</output></div>';
+    h+='<div class="sl"><label>강화</label><input type="range" id="re" min="0" max="70" value="'+state.e+'"><output id="oe">+'+state.e+'</output></div>';
     h+='<div class="big"><div>표시 데미지<b id="od">'+Math.round(damage(it,state.q,state.e)).toLocaleString()+'</b></div>'
       +'<div>DPS (데미지÷공속)<b id="odp">'+Math.round(damage(it,state.q,state.e)/it.spd).toLocaleString()+'</b></div>'
       +'<div>강방당 데미지<b id="ov">—</b></div></div>';
