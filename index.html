@@ -78,7 +78,8 @@ svg{display:block;width:100%;height:auto}
   .rate{order:2;font-size:10px}
   .rate input{width:56px}
   #detail table.t3 th:nth-child(2),#detail table.t3 td:nth-child(2){display:none}
-  #detail table.t3 td{white-space:nowrap}
+  #detail table.t3 td:last-child{white-space:normal}
+  #detail table td{word-break:break-word;overflow-wrap:anywhere}
   #drawerClose{display:flex !important}
   .rate input{width:56px;padding:6px 6px;font-size:12px}
   .hint{display:none}
@@ -105,6 +106,7 @@ svg{display:block;width:100%;height:auto}
   .big{gap:14px}
   .big b{font-size:17px}
   .calc{padding:12px 13px}
+  #detail table{width:100%;table-layout:auto}
   .enttip{max-width:min(86vw,320px);font-size:12.5px;position:fixed}
   .kv{grid-template-columns:70px 1fr}
 }
