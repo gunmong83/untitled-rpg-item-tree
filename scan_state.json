@@ -3,10 +3,10 @@
   "scannedAt": "2026-12-04T19:30+09:00",
   "guild": "1442000914440392897",
   "channels": {
-   "weapon": "1578192830877278378",
-   "acc": "1578192846396063764",
-   "skill": "1578192863362158664",
-   "etc": "1578192878037893190",
+   "weapon": "1579712265429454969",
+   "acc": "1579712292138786987",
+   "skill": "1579712307162906644",
+   "etc": "1579712322438697131",
    "shop": "1536925828255064104",
    "boost": "1536925783132610710"
   },
@@ -14,7 +14,21 @@
   "threadsWithReplies": 110,
   "messagesRead": 1133,
   "dealsFound": 6,
-  "method": "thread cards -> /threads/<id> -> poll [id^=\"message-content-\"] 260ms x8 -> innerText"
+  "method": "thread cards -> /threads/<id> -> poll [id^=\"message-content-\"] 260ms x8 -> innerText",
+  "resetNoticeChannel": "1442136920246456361",
+  "lastResetSeenAt": "2026-12-09T00:16:38Z",
+  "lastScannedReset": null,
+  "lastScanAt": "2026-12-09T00:58:13.887Z",
+  "lastScanChannels": {
+   "weapon": 0,
+   "acc": 16,
+   "skill": 94,
+   "etc": 16,
+   "shop": 484
+  },
+  "lastScanDeals": 13,
+  "lastScanQuotes": 13,
+  "note": "스캔은 매일이 아니라 포스트 초기화 완료 후 8시간 이상 경과 && 이번 사이클 미스캔일 때만 실행. 14시간 초과 시 강제."
  },
  "threads": [
   {
