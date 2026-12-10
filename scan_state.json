@@ -1,63 +1,68 @@
 {
  "meta": {
-  "scannedAt": "2026-12-04T19:30+09:00",
+  "scannedAt": "2026-12-10T18:00+09:00",
   "guild": "1442000914440392897",
   "channels": {
    "weapon": {
     "id": "1580215599240577135",
-    "threads": 317,
+    "threads": 362,
     "resetAt": "2026-12-09T13:33:24.967Z",
     "scannedResetAt": "2026-12-09T13:33:24.967Z",
-    "scannedAt": "2026-12-10T06:12:00Z"
+    "scannedAt": "2026-12-10T09:00:00Z",
+    "cursor": {
+     "note": "12/10 18:00 델타 스캔 완료 — 12/09 초기화분 중 06:12 이전 잔여 262스레드 미판독",
+     "scannedThrough": "2026-12-10T09:00:00Z",
+     "backlog": 262
+    }
    },
    "acc": {
     "id": "1580215621164212264",
     "threads": 13,
     "resetAt": "2026-12-09T13:56:35.668Z",
     "scannedResetAt": "2026-12-09T13:56:35.668Z",
-    "scannedAt": "2026-12-10T06:12:00Z"
+    "scannedAt": "2026-12-10T09:00:00Z"
    },
    "skill": {
     "id": "1580215635345014906",
-    "threads": 68,
+    "threads": 89,
     "resetAt": "2026-12-09T13:33:24.930Z",
     "scannedResetAt": "2026-12-09T13:33:24.930Z",
-    "scannedAt": "2026-12-10T06:12:00Z"
+    "scannedAt": "2026-12-10T09:00:00Z"
    },
    "etc": {
     "id": "1580215652520697896",
-    "threads": 7,
+    "threads": 454,
     "resetAt": "2026-12-09T13:33:13.292Z",
     "scannedResetAt": "2026-12-09T13:33:13.292Z",
-    "scannedAt": "2026-12-10T06:12:00Z"
+    "scannedAt": "2026-12-10T09:00:00Z"
    },
    "shop": {
     "id": "1536925828255064104",
     "threads": 114,
     "resetAt": null,
     "scannedResetAt": null,
-    "scannedAt": "2026-12-10T06:12:00Z"
+    "scannedAt": "2026-12-10T09:00:00Z"
    },
    "boost": "1536925783132610710"
   },
-  "threadsTotal": 110,
-  "threadsWithReplies": 110,
-  "messagesRead": 1133,
-  "dealsFound": 4,
+  "threadsTotal": 220,
+  "threadsWithReplies": 78,
+  "messagesRead": 717,
+  "dealsFound": 9,
   "method": "thread cards -> /threads/<id> -> poll [id^=\"message-content-\"] 260ms x8 -> innerText",
   "resetNoticeChannel": "1442136920246456361",
   "lastResetSeenAt": "2026-12-09T13:33:30Z",
   "lastScannedReset": "2026-12-09T13:33:30Z",
-  "lastScanAt": "2026-12-10T06:12:00Z",
+  "lastScanAt": "2026-12-10T09:00:00Z",
   "lastScanChannels": {
-   "weapon": 55,
-   "acc": 13,
-   "skill": 35,
-   "etc": 7,
+   "weapon": 81,
+   "acc": 0,
+   "skill": 20,
+   "etc": 117,
    "shop": 114
   },
-  "lastScanDeals": 4,
-  "lastScanQuotes": 38,
+  "lastScanDeals": 9,
+  "lastScanQuotes": 61,
   "note": "채널별 초기화는 가장 오래된 스레드 스노우플레이크 시각으로 추정. 그 채널 게시물이 8시간 이상 쌓였고 아직 미스캔일 때만 그 채널을 스캔. 14시간 초과 시 강제.",
   "aliases": {
    "바목": "바샤크의 목걸이",
@@ -80,10 +85,17 @@
    "마정",
    "괄",
    "비물",
-   "돈"
+   "돈",
+   "오집",
+   "유추",
+   "망기설",
+   "잿심",
+   "정조",
+   "용석",
+   "칼상"
   ],
   "schema": "channels[k]={id,threads,resetAt,scannedResetAt,scannedAt}",
-  "scanNote": "무기 55 · 악세 13 · 스킬북 35 · 기타 7 · 개인상점 114(제목) — 12/09 22:33 초기화 후 16.5h 시점"
+  "scanNote": "12/10 18:00 델타 — 무기 81 · 기타 117 · 스킬 20 · 악세 0 (12/09 22:33 초기화 후 18.5h)"
  },
  "threads": [
   {
