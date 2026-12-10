@@ -297,7 +297,7 @@ function renderList(){
     ['시세만 확인된 아이템', arr.filter(function(i){return i.kinds.indexOf('quote')>=0;})],
     ['전리품', arr.filter(function(i){return i.kinds.indexOf('weapon')<0 && i.kinds.indexOf('skill')<0 && i.kinds.indexOf('quote')<0 && !i.mats.length && !i.usedFor.length;})]
   ];
-  var h='<div class="row" data-updates="1" style="margin-bottom:4px"><span class="nm">업데이트 노트</span><span class="pr">12/03</span></div><div class="row" data-quotes="1" style="margin-bottom:4px"><span class="nm">디스코드 시세 모음</span><span class="pr">46건</span></div><div class="row" data-history="1" style="margin-bottom:4px"><span class="nm">시세 변화 추이</span><span class="pr">그래프</span></div><div class="row" data-week="1" style="margin-bottom:6px"><span class="nm">이번주 영상 가치표</span><span class="pr">12/1</span></div>';
+  var h='<div class="row" data-updates="1" style="margin-bottom:4px"><span class="nm">업데이트 노트</span><span class="pr">'+(DB0.updates&&DB0.updates[0]?DB0.updates[0].date.slice(5).replace('-','/'):'')+'</span></div><div class="row" data-quotes="1" style="margin-bottom:4px"><span class="nm">디스코드 시세 모음</span><span class="pr">'+(function(){var n=0;DB0.items.forEach(function(x){n+=(x.quotes||[]).length});return n+'건';})()+'</span></div><div class="row" data-history="1" style="margin-bottom:4px"><span class="nm">시세 변화 추이</span><span class="pr">그래프</span></div><div class="row" data-week="1" style="margin-bottom:6px"><span class="nm">이번주 영상 가치표</span><span class="pr">12/1</span></div>';
   groups.forEach(function(g){
     if(!g[1].length) return;
     h += '<div class="grp">'+g[0]+' · '+g[1].length+'</div>';
