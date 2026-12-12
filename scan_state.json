@@ -1,1 +1,47 @@
-{"meta":{"scannedAt":"2026-12-12T06:00+09:00","guild":"1442000914440392897","channels":{"weapon":{"id":"1580906807545823343","threads":377,"resetAt":"2026-12-11T11:19:32.501Z","scannedResetAt":"2026-12-11T11:19:32.501Z","scannedAt":"2026-12-11T21:00:00Z","cursor":{"note":"12/12 06:00 전수 판독 완료","backlog":0}},"acc":{"id":"1580906828831662150","threads":13,"resetAt":"2026-12-11T11:21:26.327Z","scannedResetAt":"2026-12-11T11:21:26.327Z","scannedAt":"2026-12-11T21:00:00Z"},"skill":{"id":"1580906843268583474","threads":1,"resetAt":"2026-12-11T12:03:08.641Z","scannedResetAt":"2026-12-11T12:03:08.641Z","scannedAt":"2026-12-11T21:00:00Z"},"etc":{"id":"1580906853594833018","threads":7,"resetAt":"2026-12-11T11:20:16.266Z","scannedResetAt":"2026-12-11T11:20:16.266Z","scannedAt":"2026-12-11T21:00:00Z"},"shop":{"id":"1536925828255064104","threads":101,"resetAt":null,"scannedResetAt":null,"scannedAt":"2026-12-12T06:00:00+09:00"}},"threadsTotal":398,"messagesRead":20601,"dealsFound":2,"lastScanAt":"2026-12-11T21:00:00Z","lastScanDeals":2,"lastScanQuotes":30,"method":"채널 포럼 목록 스크롤로 thread id 수집 -> /channels/<id>/messages?limit=100 (429시 250ms 간격 재시도) + 포럼 제목에서 호가 파싱","note":"12/11 20:19 초기화 후 채널 id 변동 없음(158090…). Discord 메시지 단건 조회(/messages/<id>)는 봇 전용 403 → 원글은 제목·목록 텍스트로 대체."}}
+{
+ "_note": "제없알 거래 서버 채널별 스캔 상태",
+ "meta": {
+  "guild": "1442000914440392897",
+  "channels": {
+   "weapon": {
+    "id": "1581216454966124605",
+    "threads": 330,
+    "resetAt": "2026-12-12T07:50:13.947Z",
+    "scannedResetAt": "2026-12-12T07:50:13.947Z",
+    "scannedAt": "2026-12-12T12:00:00Z",
+    "cursor": {
+     "note": "12/12 21:00 제목 전수 판독 완료",
+     "backlog": 0
+    }
+   },
+   "acc": {
+    "id": "1581216467435917312",
+    "threads": 25,
+    "resetAt": "2026-12-12T07:50:26.240Z",
+    "scannedResetAt": "2026-12-12T07:50:26.240Z",
+    "scannedAt": "2026-12-12T12:00:00Z"
+   },
+   "skill": {
+    "id": "1581216511828295710",
+    "threads": 84,
+    "resetAt": "2026-12-12T07:50:36.029Z",
+    "scannedResetAt": "2026-12-12T07:50:36.029Z",
+    "scannedAt": "2026-12-12T12:00:00Z"
+   },
+   "etc": {
+    "id": "1581216522813186088",
+    "threads": 465,
+    "resetAt": "2026-12-12T07:50:01.124Z",
+    "scannedResetAt": "2026-12-12T07:50:01.124Z",
+    "scannedAt": "2026-12-12T12:00:00Z"
+   },
+   "shop": {
+    "id": "1581229481354330163",
+    "threads": 1,
+    "resetAt": "2026-12-12T08:55:15.488Z",
+    "scannedResetAt": "2026-12-12T08:55:15.488Z",
+    "scannedAt": "2026-12-12T12:00:00Z"
+   }
+  }
+ }
+}
