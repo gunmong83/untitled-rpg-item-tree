@@ -1,48 +1,63 @@
 {
  "meta": {
-  "lastScanAt": "2026-12-14T12:05:00Z",
-  "lastResetSeenAt": "2026-12-14T09:17:25Z",
-  "lastScannedReset": "2026-12-14T09:17:25Z",
-  "resetDetail": "18:17~18:30 KST 단일 초기화 — 스킬 09:17:25Z · 기타 09:26:05Z · 무기 09:30:13Z · 악세 10:21:39Z, 상점 12/12부터 유지",
+  "lastScanAt": "2026-12-15T00:05:00+09:00",
+  "lastResetSeenAt": "2026-12-14T12:21:01Z",
+  "lastScannedReset": "2026-12-14T12:21:01Z",
+  "resetDetail": "12/14 21:21 KST 단일 초기화 — 무기 12:21:01Z · 스킬 12:21:02Z · 기타 12:21:06Z · 악세 12:21:53Z, 상점 12/12부터 유지",
   "channels": {
    "무기": {
-    "id": "1581961981475299388",
-    "threads": 378,
+    "id": "1582009413986816060",
+    "threads": 346,
+    "messages": 28416,
     "cursor": null,
     "done": true
    },
    "악세": {
-    "id": "1581962015327653968",
-    "threads": 24,
+    "id": "1582009447901831309",
+    "threads": 22,
+    "messages": 778,
     "cursor": null,
     "done": true
    },
    "스킬": {
-    "id": "1581962033354510368",
-    "threads": 96,
+    "id": "1582009463529934928",
+    "threads": 86,
+    "messages": 3012,
     "cursor": null,
     "done": true
    },
    "기타": {
-    "id": "1581962065617227826",
-    "threads": 453,
+    "id": "1582009484207726652",
+    "threads": 508,
+    "messages": 31450,
     "cursor": null,
     "done": true
    },
    "상점": {
     "id": "1581229481354330163",
-    "threads": 73,
+    "threads": 76,
+    "messages": 3749,
     "cursor": null,
     "done": true
    }
   },
-  "threadsCollected": 1024,
-  "messagesCollected": 74340,
-  "newQuotes": 549,
-  "newDeals": 5,
-  "goldRate": 31250,
+  "threadsListed": {
+   "무기": 352,
+   "악세": 17,
+   "스킬": 86,
+   "기타": 509,
+   "상점": 76
+  },
+  "threadsCollected": 1038,
+  "messagesCollected": 67405,
+  "newQuotes": 438,
+  "newQuotesNull": 150,
+  "newDeals": 3,
+  "unitFixes": 0,
+  "goldSamples": 299,
+  "goldRate": 32258,
   "unknownAliases": [
-   "오빌(→오빌리언 리프트 I/II/III 로 강제 매핑)",
+   "오빌(→오빌리언 리프트 I/II/III 강제 매핑)",
    "밤낫 키트",
    "밤낫 세트",
    "크마 스킨",
@@ -53,7 +68,7 @@
    "망보",
    "엘런"
   ],
-  "note": "로그인 탭에서 request 헤더로 토큰 확보 → page.evaluate fetch로 전량 수집. 쿠키만으로는 401."
+  "note": "로그인 탭 request 헤더로 토큰 확보 → page.evaluate fetch 전량 수집. 쿠키만으로는 401."
  },
  "threads": []
 }
