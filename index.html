@@ -404,10 +404,10 @@ function priceTable(it){
   var _wvw=(DB0.weeklyWeapon||[]).filter(function(w){return w.weapon===it.name;})[0];
   if(_wvw && _wvw.rows.length){ rows+='<tr><td>영상 무기표</td><td class="mut">'+esc((DB0.meta&&DB0.meta.weaponVideo?DB0.meta.weaponVideo.title:'무기 가치표')+' · '+_wvw.rows.length+'행')+'</td><td>'+esc(_wvw.rows[0].t+' ('+_wvw.rows[0].d+')')+'</td></tr>'; }
   if(it.wprice) rows+='<tr><td>이번주 영상</td><td class="mut">11월 마지막주 가치표</td><td>'+esc(it.wprice)+'</td></tr>';
-  if(it.deals && it.deals.length){ it.deals.forEach(function(d){ rows+='<tr><td>체결</td><td class="mut">'+esc(d.date)+' · '+(d.q!=null? d.q+'품 ':'')+(d.e!=null? d.e+'강':'노강')+'</td><td>'+(d.price!=null? d.price.toLocaleString()+'강방':'금액 비공개')+(d.extra? ' + '+esc(d.extra):'')+'</td></tr>'; }); }
+  if(it.deals && it.deals.length){ it.deals.forEach(function(d){ rows+='<tr title="'+esc(dealTip(d)).replace(/"/g,'&quot;')+'" style="cursor:help"><td>체결</td><td class="mut">'+esc(d.date)+' · '+(d.q!=null? d.q+'품 ':'')+(d.e!=null? d.e+'강':'노강')+'</td><td>'+(d.price!=null? d.price.toLocaleString()+'강방':'금액 비공개')+(d.extra? ' + '+esc(d.extra):'')+'</td></tr>'; }); }
   if(it.quotes && it.quotes.length){
     var seen={};
-    it.quotes.forEach(function(q){ if(seen[q.txt]) return; seen[q.txt]=1; rows+='<tr><td>'+(q.role||'디스코드 호가')+'</td><td class="mut">'+esc((q.who? q.who+' · ':'')+(q.when? q.when+' · ':'')+q.txt)+'</td><td>'+(function(){var _p=parseFloat(q.per); if(!isFinite(_p)) return '-'; return (_p>=1? _p.toFixed(_p<10?2:0): _p.toFixed(3))+'강방/개'+(q.unitNote? '<div style="font-size:10.5px;opacity:.6;font-weight:400">'+esc(q.unitNote)+'</div>':'');})()+'</td></tr>'; });
+    it.quotes.forEach(function(q){ if(seen[q.txt]) return; seen[q.txt]=1; rows+='<tr title="'+esc(quoteTip(q)).replace(/"/g,'&quot;')+'" style="cursor:help"><td>'+(q.role||'디스코드 호가')+'</td><td class="mut">'+esc((q.who? q.who+' · ':'')+(q.when? q.when+' · ':'')+q.txt)+'</td><td>'+(function(){var _p=parseFloat(q.per); if(!isFinite(_p)) return '-'; return (_p>=1? _p.toFixed(_p<10?2:0): _p.toFixed(3))+'강방/개'+(q.unitNote? '<div style="font-size:10.5px;opacity:.6;font-weight:400">'+esc(q.unitNote)+'</div>':'');})()+'</td></tr>'; });
   }
   if(it.market && it.market.length){
     var ps=it.market.map(function(r){return r.p;});
@@ -561,6 +561,32 @@ function priceSeries(it){
   return pts;
 }
 
+function sumTxt(s, n){
+  if(!s) return '';
+  var t=String(s).replace(/\s+/g,' ').trim();
+  return t.length>(n||90)? t.slice(0,n||90)+'…' : t;
+}
+function dealTip(d){
+  var parts=[];
+  if(d.date) parts.push(d.date.replace(/-/g,'/').slice(5)+(d.time? ' '+d.time:''));
+  if(d.seller||d.buyer) parts.push((d.seller||'?')+' → '+(d.buyer||'?'));
+  var amt=(d.price!=null? d.price.toLocaleString()+'강방' : (d.extra||'가격 미기재'));
+  parts.push(amt);
+  var out=parts.join(' · ');
+  if(d.note) out+='\n대화: '+sumTxt(d.note,140);
+  else if(d.raw) out+='\n원문: '+sumTxt(d.raw,140);
+  return out;
+}
+function quoteTip(q){
+  var head=(q.role||'호가')+' · '+(q.when||'')+(q.who? ' · '+q.who:'');
+  var body=q.note? sumTxt(q.note,120) : (q.txt? sumTxt(q.txt,120):'');
+  return head+(body? '\n'+body : '');
+}
+function marketTip(r){
+  return (r.when||'')+' · '+(r.kind||'호가')+' · '+(r.q+'품 '+r.e+'강')
+    +'\n호가 '+Number(r.p).toLocaleString()+'강방 · 표시데미지 '+Math.round(r.dmg).toLocaleString()+' · DPS '+Math.round(r.dps).toLocaleString()
+    +(r.raw? '\n원문: '+sumTxt(r.raw,110):'');
+}
 function fmtV(v){
   if(v>=1000) return Math.round(v).toLocaleString();
   if(v>=100) return (Math.round(v*10)/10).toString();
@@ -783,10 +809,10 @@ function renderDetail(){
     if(it.market && it.market.length){
       h+='<h2>실거래 옵션 시세 · '+it.market.length+'건</h2>';
       h+='<div id="mkt">'+marketSvg(it)+'</div>';
-      h+='<div class="note">가로축 = 표시 데미지, 세로축 = 호가(강방, 로그). 점 위 숫자 = 품질/강화.</div>';
+      h+='<div class="note">가로축 = 표시 데미지, 세로축 = 호가(강방, 로그). 점 위 숫자 = 품질/강화. <b>표의 행에 마우스를 올리면 날짜·대화 요약이 보입니다.</b></div>';
       h+='<table style="margin-top:10px"><thead><tr><th>품질/강화</th><th>데미지</th><th>DPS</th><th>호가</th><th>딜/강방</th></tr></thead><tbody>';
       it.market.slice().sort(function(a,b){return b.dmg-a.dmg;}).forEach(function(r){
-        h+='<tr><td>'+r.q+' / '+r.e+'</td><td>'+Math.round(r.dmg).toLocaleString()+'</td><td>'+Math.round(r.dps).toLocaleString()+'</td><td>'+r.p+'</td><td class="mut">'+r.per.toLocaleString()+'</td></tr>';
+        h+='<tr title="'+esc(marketTip(r)).replace(/"/g,'&quot;')+'" style="cursor:help"><td>'+r.q+' / '+r.e+'</td><td>'+Math.round(r.dmg).toLocaleString()+'</td><td>'+Math.round(r.dps).toLocaleString()+'</td><td>'+r.p+'</td><td class="mut">'+r.per.toLocaleString()+'</td></tr>';
       });
       h+='</tbody></table>';
     }
