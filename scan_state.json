@@ -1,88 +1,59 @@
 {
- "_note": "제없알 거래 서버 채널별 스캔 상태 (채널 id는 초기화 때마다 재생성됨)",
  "meta": {
-  "guild": "1442000914440392897",
-  "lastScanAt": "2026-12-14T09:14:26.682Z",
-  "lastCheckAt": "2026-12-14T09:14:26.682Z",
-  "lastCheckNote": "12/14 18:00 KST 전수 스캔. 14:22 KST 단일 초기화. 내부 API로 스레드 1,000건/메시지 64,461건 수집. 호가 145건 반영, 체결 4건, 골드 32,000G(33,000 유지).",
-  "collection": {
-   "method": "discord internal api v9 (threads/search + messages)",
-   "threads": 1000,
-   "threadsFound": 1004,
-   "messages": 64461,
-   "rateLimit": "429 backoff, 4 lanes"
-  },
+  "lastScanAt": "2026-12-14T12:05:00Z",
+  "lastResetSeenAt": "2026-12-14T09:17:25Z",
+  "lastScannedReset": "2026-12-14T09:17:25Z",
+  "resetDetail": "18:17~18:30 KST 단일 초기화 — 스킬 09:17:25Z · 기타 09:26:05Z · 무기 09:30:13Z · 악세 10:21:39Z, 상점 12/12부터 유지",
   "channels": {
-   "weapon": {
-    "id": "1581904085295300730",
-    "threads": 375,
-    "resetAt": "2026-12-14T05:22:45.764Z",
-    "scannedResetAt": "2026-12-14T05:22:45.764Z",
-    "scannedAt": "2026-12-14T09:14:26.682Z",
-    "cursor": {
-     "note": "전수 완료",
-     "backlog": 0
-    }
+   "무기": {
+    "id": "1581961981475299388",
+    "threads": 378,
+    "cursor": null,
+    "done": true
    },
-   "acc": {
-    "id": "1581904099949944863",
-    "threads": 21,
-    "resetAt": "2026-12-14T05:22:53.331Z",
-    "scannedResetAt": "2026-12-14T05:22:53.331Z",
-    "scannedAt": "2026-12-14T09:14:26.683Z",
-    "cursor": {
-     "note": "전수 완료",
-     "backlog": 0
-    }
+   "악세": {
+    "id": "1581962015327653968",
+    "threads": 24,
+    "cursor": null,
+    "done": true
    },
-   "skill": {
-    "id": "1581904113921163284",
-    "threads": 91,
-    "resetAt": "2026-12-14T05:22:47.334Z",
-    "scannedResetAt": "2026-12-14T05:22:47.334Z",
-    "scannedAt": "2026-12-14T09:14:26.683Z",
-    "cursor": {
-     "note": "전수 완료",
-     "backlog": 0
-    }
+   "스킬": {
+    "id": "1581962033354510368",
+    "threads": 96,
+    "cursor": null,
+    "done": true
    },
-   "etc": {
-    "id": "1581904130354450624",
-    "threads": 444,
-    "resetAt": "2026-12-14T05:22:31.975Z",
-    "scannedResetAt": "2026-12-14T05:22:31.975Z",
-    "scannedAt": "2026-12-14T09:14:26.684Z",
-    "cursor": {
-     "note": "전수 완료",
-     "backlog": 0
-    }
+   "기타": {
+    "id": "1581962065617227826",
+    "threads": 453,
+    "cursor": null,
+    "done": true
    },
-   "shop": {
+   "상점": {
     "id": "1581229481354330163",
     "threads": 73,
-    "resetAt": "2026-12-12T08:41:35.548Z",
-    "scannedResetAt": "2026-12-12T08:41:35.548Z",
-    "scannedAt": "2026-12-14T09:14:26.684Z",
-    "cursor": {
-     "note": "전수 완료",
-     "backlog": 0
-    }
+    "cursor": null,
+    "done": true
    }
-  }
+  },
+  "threadsCollected": 1024,
+  "messagesCollected": 74340,
+  "newQuotes": 549,
+  "newDeals": 5,
+  "goldRate": 31250,
+  "unknownAliases": [
+   "오빌(→오빌리언 리프트 I/II/III 로 강제 매핑)",
+   "밤낫 키트",
+   "밤낫 세트",
+   "크마 스킨",
+   "눈송이",
+   "잿심",
+   "황파",
+   "칼상(칼드라크 상자)",
+   "망보",
+   "엘런"
+  ],
+  "note": "로그인 탭에서 request 헤더로 토큰 확보 → page.evaluate fetch로 전량 수집. 쿠키만으로는 401."
  },
- "unknownAliases": [
-  "척박",
-  "여반",
-  "괄",
-  "비물",
-  "사심",
-  "오집",
-  "망기설",
-  "브파집",
-  "재조",
-  "심결",
-  "황망",
-  "마결",
-  "회핵"
- ]
+ "threads": []
 }
