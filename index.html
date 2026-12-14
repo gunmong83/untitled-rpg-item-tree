@@ -297,7 +297,7 @@ function renderList(){
     ['시세만 확인된 아이템', arr.filter(function(i){return i.kinds.indexOf('quote')>=0;})],
     ['전리품', arr.filter(function(i){return i.kinds.indexOf('weapon')<0 && i.kinds.indexOf('skill')<0 && i.kinds.indexOf('quote')<0 && !i.mats.length && !i.usedFor.length;})]
   ];
-  var h='<div class="row" data-updates="1" style="margin-bottom:4px"><span class="nm">업데이트 노트</span><span class="pr">'+(DB0.updates&&DB0.updates[0]?DB0.updates[0].date:'-')+'</span></div><div class="row" data-quotes="1" style="margin-bottom:4px"><span class="nm">디스코드 시세 모음</span><span class="pr">'+DB0.items.reduce(function(a,i){return a+((i.quotes||[]).length);},0)+'건</span></div><div class="row" data-history="1" style="margin-bottom:4px"><span class="nm">시세 변화 추이</span><span class="pr">그래프</span></div><div class="row" data-week="1" style="margin-bottom:6px"><span class="nm">이번주 영상 가치표</span><span class="pr">'+(DB0.meta&&DB0.meta.videoDate?DB0.meta.videoDate:'-')+'</span></div>';
+  var h='<div class="row" data-updates="1" style="margin-bottom:4px"><span class="nm">업데이트 노트</span><span class="pr">'+(DB0.updates&&DB0.updates[0]?DB0.updates[0].date:'-')+'</span></div><div class="row" data-quotes="1" style="margin-bottom:4px"><span class="nm">디스코드 시세 모음</span><span class="pr">'+DB0.items.reduce(function(a,i){return a+((i.quotes||[]).length);},0)+'건</span></div><div class="row" data-history="1" style="margin-bottom:4px"><span class="nm">시세 변화 추이</span><span class="pr">그래프</span></div><div class="row" data-dex="1" style="margin-bottom:4px"><span class="nm">도감 (위키)</span><span class="pr">533</span></div><div class="row" data-week="1" style="margin-bottom:6px"><span class="nm">이번주 영상 가치표</span><span class="pr">'+(DB0.meta&&DB0.meta.videoDate?DB0.meta.videoDate:'-')+'</span></div>';
   groups.forEach(function(g){
     if(!g[1].length) return;
     h += '<div class="grp">'+g[0]+' · '+g[1].length+'</div>';
@@ -568,46 +568,65 @@ function dailyMedian(pts){
   pts.forEach(function(p){ var k=new Date(p.t).toISOString().slice(0,10); if(!g[k]){g[k]=[];order.push(k);} g[k].push(p.v); });
   return order.map(function(k){ return {t:Date.parse(k+'T00:00:00Z'), v:median(g[k]), n:g[k].length, min:Math.min.apply(null,g[k]), max:Math.max.apply(null,g[k])}; });
 }
+function quantile(arr, q){
+  if(!arr.length) return null;
+  var s=arr.slice().sort(function(a,b){return a-b;});
+  var pos=(s.length-1)*q, lo=Math.floor(pos), hi=Math.ceil(pos);
+  return lo===hi? s[lo] : s[lo]+(s[hi]-s[lo])*(pos-lo);
+}
+function dayStats(pts){
+  var g={}, order=[];
+  pts.forEach(function(p){ var k=new Date(p.t).toISOString().slice(0,10); if(!g[k]){g[k]=[];order.push(k);} g[k].push(p.v); });
+  order.sort();
+  return order.map(function(k){
+    var v=g[k].slice().sort(function(a,b){return a-b;});
+    return {day:k, t:Date.parse(k+'T00:00:00Z'), n:v.length, min:v[0], max:v[v.length-1],
+            q1:quantile(v,0.25), med:quantile(v,0.5), q3:quantile(v,0.75)};
+  });
+}
 function histSvg(it, W, H, mini){
-  var pts=priceSeries(it);
-  if(pts.length<2) return '';
-  var daily=dailyMedian(pts);
-  W=W||660; H=H||210;
-  var ml=mini?4:56, mr=mini?4:18, mt=mini?6:16, mb=mini?4:26;
-  var t0=pts[0].t, t1=pts[pts.length-1].t; if(t1===t0) t1=t0+86400000;
+  var pts=priceSeries(it); if(pts.length<2) return '';
+  var days=dayStats(pts); if(!days.length) return '';
+  W=W||660; H=H||230;
+  var ml=mini?4:58, mr=mini?4:20, mt=mini?6:18, mb=mini?4:28;
   var vs=pts.map(function(p){return p.v;});
   var vmin=Math.min.apply(null,vs), vmax=Math.max.apply(null,vs);
   if(!(vmax>0)) return '';
   if(vmin<=0) vmin=vmax*0.05;
-  var ratio=vmax/vmin;
-  var logScale=(ratio>25);
-  var pad=logScale?0:(vmax-vmin)*0.15;
-  vmin=logScale? vmin*0.85 : vmin-pad;
-  vmax=logScale? vmax*1.15 : vmax+pad;
+  var logScale=(vmax/vmin)>25;
+  var pad=logScale? 1.12 : 1.12;
+  var lvmin=logScale? vmin/pad : (vmin-(vmax-vmin)*0.12);
+  var lvmax=logScale? vmax*pad : (vmax+(vmax-vmin)*0.12);
   function LX(v){ return logScale? Math.log(v): v; }
-  var Lmin=LX(vmin), Lmax=LX(vmax);
-  function X(t){ return ml+((t-t0)/(t1-t0))*(W-ml-mr); }
+  var Lmin=LX(lvmin), Lmax=LX(lvmax);
+  var n=days.length;
+  function slot(i){ return ml + (n===1? (W-ml-mr)/2 : (i+0.5)*((W-ml-mr)/n)); }
+  var bw = Math.max(8, Math.min(46, (W-ml-mr)/Math.max(n,1)*0.55));
   function Y(v){ return mt+(1-(LX(v)-Lmin)/(Lmax-Lmin))*(H-mt-mb); }
   var s='<svg viewBox="0 0 '+W+' '+H+'"'+(mini?' class="spark"':'')+'>';
   if(!mini){
-    [vmin, Math.sqrt(vmin*vmax), vmax].forEach(function(v){
+    [lvmin, Math.sqrt(lvmin*lvmax), lvmax].forEach(function(v){
       var y=Y(v); if(!isFinite(y)) return;
-      s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y+'" y2="'+y+'" stroke="currentColor" stroke-opacity=".12"/>';
+      s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y+'" y2="'+y+'" stroke="currentColor" stroke-opacity=".1"/>';
       s+='<text x="'+(ml-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="currentColor" fill-opacity=".55">'+fmtV(v)+'</text>';
     });
   }
-  var path=daily.map(function(p,i){ return (i?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1); }).join(' ');
-  s+='<path d="'+path+'" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="'+(mini?1.2:1.8)+'" stroke-linejoin="round"/>';
-  pts.forEach(function(p){
-    var col = p.role==='체결'? '#3fb950' : (p.role.indexOf('매수')>=0? '#58a6ff' : (p.role.indexOf('매도')>=0||p.role.indexOf('판매')>=0? '#f85149' : '#8b949e'));
-    s+='<circle cx="'+X(p.t).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(mini?1.5:3.2)+'" fill="'+col+'" fill-opacity="'+(mini?'.9':'.85')+'">'+
-       '<title>'+esc(p.role+' · '+new Date(p.t).toISOString().slice(5,10)+' · '+fmtV(p.v)+'강방'+(p.who?' · '+p.who:''))+'</title></circle>';
+  days.forEach(function(d,i){
+    var x=slot(i);
+    if(!mini){
+      s+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(d.min)+'" y2="'+Y(d.max)+'" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>';
+      s+='<line x1="'+(x-5)+'" x2="'+(x+5)+'" y1="'+Y(d.min)+'" y2="'+Y(d.min)+'" stroke="currentColor" stroke-opacity=".35"/>';
+      s+='<line x1="'+(x-5)+'" x2="'+(x+5)+'" y1="'+Y(d.max)+'" y2="'+Y(d.max)+'" stroke="currentColor" stroke-opacity=".35"/>';
+    } else {
+      s+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(d.min)+'" y2="'+Y(d.max)+'" stroke="currentColor" stroke-opacity=".3" stroke-width=".8"/>';
+    }
+    var y1=Y(d.q3), y2=Y(d.q1), hgt=Math.abs(y2-y1)||1.5;
+    s+='<rect x="'+(x-bw/2).toFixed(1)+'" y="'+Math.min(y1,y2).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hgt.toFixed(1)+'" fill="currentColor" fill-opacity="'+(mini?'.35':'.18')+'" stroke="currentColor" stroke-opacity="'+(mini?'.55':'.5')+'"/>';
+    s+='<line x1="'+(x-bw/2).toFixed(1)+'" x2="'+(x+bw/2).toFixed(1)+'" y1="'+Y(d.med).toFixed(1)+'" y2="'+Y(d.med).toFixed(1)+'" stroke="'+ (mini?'currentColor':'#58a6ff') +'" stroke-opacity="'+(mini?'.7':'1')+'" stroke-width="'+ (mini?1.2:2) +'"/>';
+    s+='<title>'+esc(d.day+' · 중앙값 '+fmtV(d.med)+' · '+d.n+'건 (최소 '+fmtV(d.min)+' / 최대 '+fmtV(d.max)+')')+'</title>';
+    if(!mini) s+='<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity=".55">'+d.day.slice(5)+'</text>';
   });
-  if(!mini){
-    s+='<text x="'+ml+'" y="'+(H-8)+'" font-size="10" fill="currentColor" fill-opacity=".55">'+new Date(t0).toISOString().slice(5,10)+'</text>';
-    s+='<text x="'+(W-mr)+'" y="'+(H-8)+'" text-anchor="end" font-size="10" fill="currentColor" fill-opacity=".55">'+new Date(t1).toISOString().slice(5,10)+'</text>';
-    if(logScale) s+='<text x="'+(ml+2)+'" y="'+(mt+2)+'" font-size="10" fill="currentColor" fill-opacity=".5">로그 스케일</text>';
-  }
+  if(!mini && logScale) s+='<text x="'+(ml+2)+'" y="'+(mt+2)+'" font-size="9.5" fill="currentColor" fill-opacity=".5">로그</text>';
   s+='</svg>';
   return s;
 }
@@ -641,7 +660,7 @@ function renderHistory(){
   rows.sort(function(a,b){ return b.c.n-a.c.n || Math.abs(b.c.pct)-Math.abs(a.c.pct); });
   var h='<div class="wrap"><div class="crumb"><span>시세 추이</span></div>';
   h+='<h1>시세 변화 추이 <span class="chip">'+rows.length+'종</span></h1>';
-  h+='<div class="sub">주간 영상표 값은 <b>그 주의 한 점</b>으로만 찍습니다(같은 표의 변형을 여러 점으로 늘리지 않음). <b>모든 값은 개당 강방으로 환산</b>해 그렸습니다. "1.4개당 1강방"은 0.71강방/개, "385개당 1강방"은 0.0026강방/개입니다. 같은 품목에서 10배 이상 어긋나는 기록은 <b>단위 충돌</b>로 보고 그래프에서 제외합니다.<br>점 하나 = 기록 1건(체결 <span style="color:#3fb950">초록</span> · 매수 <span style="color:#58a6ff">파랑</span> · 매도 <span style="color:#f85149">빨강</span> · 기타 회색). 단위가 없는 글은 제외합니다.</div>';
+  h+='<div class="sub"><b>박스플롯</b>입니다. 상자 = 그날 기록의 25~75% 구간, 가운데 파란 선 = 중앙값, 수염 = 최소~최대. 주간 영상표 값은 <b>그 주의 한 점</b>으로만 넣습니다(같은 표의 변형을 여러 점으로 늘리지 않음). <b>모든 값은 개당 강방으로 환산</b>해 그렸습니다. "1.4개당 1강방"은 0.71강방/개, "385개당 1강방"은 0.0026강방/개입니다. 같은 품목에서 10배 이상 어긋나는 기록은 <b>단위 충돌</b>로 보고 그래프에서 제외합니다.<br>기록 점 = 체결 <span style="color:#3fb950">초록</span> · 매수 <span style="color:#58a6ff">파랑</span> · 매도 <span style="color:#f85149">빨강</span> · 기타 회색). 단위가 없는 글은 제외합니다.</div>';
   if(!rows.length) h+='<div class="empty">아직 2건 이상 쌓인 품목이 없습니다.</div>';
   rows.forEach(function(r){
     var pct=r.c.pct, col=(pct===null)?'#8b949e':(pct>0?'#f85149':(pct<0?'#58a6ff':'#8b949e'));
@@ -658,12 +677,59 @@ function renderHistory(){
   detEl.innerHTML=h;
 }
 
+
+var WIKI=null, WIKI_LOADING=false;
+function wikiKey(s){ return String(s||'').replace(/\s/g,'').toLowerCase(); }
+function wikiIndex(){ var m={}; if(!WIKI) return m; WIKI.entries.forEach(function(e){ m[wikiKey(e.t)]=e; }); return m; }
+function loadWiki(cb){
+  if(WIKI){ cb(); return; }
+  if(WIKI_LOADING){ setTimeout(function(){ loadWiki(cb); },200); return; }
+  WIKI_LOADING=true;
+  fetch('wiki.json?cb='+(+new Date())).then(function(r){ return r.json(); }).then(function(j){ WIKI=j; WIKI_LOADING=false; cb(); })
+    .catch(function(){ WIKI_LOADING=false; detEl.innerHTML='<div class="wrap"><div class="empty">위키 데이터를 불러오지 못했습니다.</div></div>'; });
+}
+function openDex(){ 
+  detEl.innerHTML='<div class="wrap"><div class="empty">도감 불러오는 중…</div></div>';
+  loadWiki(function(){ renderDex(); });
+}
+function renderDex(q){
+  if(!WIKI) return;
+  q=(q||'').trim();
+  var k=wikiKey(q);
+  var list=WIKI.entries.filter(function(e){ return !k || wikiKey(e.t).indexOf(k)>=0 || wikiKey(e.b).indexOf(k)>=0; });
+  list.sort(function(a,b){ return a.t.localeCompare(b.t,'ko'); });
+  var h='<div class="wrap"><div class="crumb"><span>도감</span></div>';
+  h+='<h1>위키 도감 <span class="chip">'+WIKI.entries.length+'항목</span></h1>';
+  h+='<div class="sub">나무위키 「제목 없는 RPG 게임」 문서 13개를 수집해 항목별로 쪼갠 것입니다. 검색은 이름·본문 모두 대상입니다. 아이템 상세의 <b>도감 보기</b>로 바로 연결됩니다.</div>';
+  h+='<input id="dexq" placeholder="도감 검색: 몹, 무기, 재료, 유물…" value="'+esc(q)+'" style="width:100%;margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)">';
+  h+='<div class="grp">검색 결과 · '+list.length+'</div>';
+  list.slice(0,400).forEach(function(e){
+    h+='<div class="row" data-dexitem="'+esc(e.t)+'"><span class="nm">'+esc(e.t)+'</span><span class="pr">'+(e.lv?('Lv'+e.lv):esc(e.pg))+'</span></div>';
+  });
+  h+='</div>';
+  detEl.innerHTML=h;
+  var qi=document.getElementById('dexq');
+  if(qi){ qi.addEventListener('input', function(){ renderDex(qi.value); qi=document.getElementById('dexq'); if(qi){ qi.focus(); qi.setSelectionRange(qi.value.length,qi.value.length);} }); }
+}
+function renderDexEntry(name){
+  if(!WIKI) return;
+  var e=wikiIndex()[wikiKey(name)];
+  if(!e){ detEl.innerHTML='<div class="wrap"><div class="empty">도감에 없는 항목입니다.</div></div>'; return; }
+  var h='<div class="wrap"><div class="crumb"><span class="back" data-dex="1">← 도감</span><span>'+esc(e.pg)+'</span></div>';
+  h+='<h1>'+esc(e.t)+(e.lv?' <span class="chip">Lv'+e.lv+'</span>':'')+'</h1>';
+  h+='<div class="sub" style="white-space:pre-wrap;line-height:1.7">'+linkify(e.b)+'</div>';
+  h+='<div class="note">출처: 나무위키 「제목 없는 RPG 게임/'+esc(e.pg)+'」. 값·수치는 위키 기준이며 게임 내 표시와 다를 수 있습니다.</div>';
+  h+='</div>';
+  detEl.innerHTML=h;
+}
+
 function renderDetail(){
   var it = byName[state.name];
   if(!it){ detEl.innerHTML='<div class="empty">선택 없음</div>'; return; }
   var h='<div class="wrap">';
   h+='<div class="crumb">'+(state.stack.length? '<span class="back" data-back="1">← 이전</span>':'')+'<span>아이템</span></div>';
   h+='<h1>'+esc(it.name)+' '+kinds(it)+'</h1>';
+  h+='<div style="margin:6px 0 2px"><button data-dexopen="'+esc(it.name)+'" style="font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer">위키 도감 보기</button></div>';
   var _al=ALIAS_OF[it.name];
   if(_al) h+='<div class="sub" style="font-size:13px;margin-top:-8px">디스코드 단축어: <b>'+_al.map(esc).join('</b> · <b>')+'</b></div>';
   h+='<div class="sub">'+linkify(it.desc||'')+'</div>';
@@ -682,7 +748,7 @@ function renderDetail(){
     var _hc=histChange(it);
     h+='<h2>시세 추이 · '+_ps.length+'건</h2>';
     h+='<div id="hist">'+histSvg(it)+'</div>';
-    h+='<div class="note">세로축 = 개당 강방(단위 폭이 크면 로그). 선 = 하루 단위 중앙값. '+(_hc? ('초반 '+fmtV(_hc.first)+' → 최근 '+fmtV(_hc.last)+(_hc.mixed? ' · <b style="color:#d29922">단위 혼용(개당·묶음 단가 혼재)</b>' : (_hc.pct===null?'':' ('+(_hc.pct>0?'+':'')+_hc.pct.toFixed(1)+'%)'))+' · 범위 '+fmtV(_hc.min)+'~'+fmtV(_hc.max)):'')+' · 점 = 체결 <span style="color:#3fb950">●</span> 매수 <span style="color:#58a6ff">●</span> 매도 <span style="color:#f85149">●</span></div>';
+    h+='<div class="note">세로축 = 개당 강방(폭이 크면 로그). 상자 = 하루 기록의 사분위(25~75%), 가운데 선 = 중앙값, 수염 = 최소~최대. '+(_hc? ('초반 '+fmtV(_hc.first)+' → 최근 '+fmtV(_hc.last)+(_hc.mixed? ' · <b style="color:#d29922">단위 혼용(개당·묶음 단가 혼재)</b>' : (_hc.pct===null?'':' ('+(_hc.pct>0?'+':'')+_hc.pct.toFixed(1)+'%)'))+' · 범위 '+fmtV(_hc.min)+'~'+fmtV(_hc.max)):'')+' · 점 = 체결 <span style="color:#3fb950">●</span> 매수 <span style="color:#58a6ff">●</span> 매도 <span style="color:#f85149">●</span></div>';
   }
   if(it.acc){ h+='<h2>장신구 스펙</h2><div class="calc"><div class="kv"><span>체력 증가</span><span>'+esc(it.acc.hp)+'</span><span>방어력 증가</span><span>'+esc(it.acc.def)+'</span><span>획득처</span><span>'+linkify(it.acc.from)+'</span></div>'+(it.patchNote? '<div class="note">'+esc(it.patchNote)+'</div>':'')+'</div>'; }
   if(it.skill) h+=skillBlock(it);
@@ -802,11 +868,15 @@ listEl.addEventListener('click', function(ev){
   if(ev.target.closest('[data-updates]')){ state.view='updates'; renderUpdates(); return; }
   if(ev.target.closest('[data-quotes]')){ state.view='quotes'; renderQuotes(); return; }
   if(ev.target.closest('[data-history]')){ state.view='history'; renderHistory(); return; }
+  if(ev.target.closest('[data-dex]')){ state.view='dex'; openDex(); return; }
   var mb=ev.target.closest('[data-mob]'); if(mb){ goMob(mb.getAttribute('data-mob')); return; }
   var r=ev.target.closest('[data-item]'); if(r){ go(r.getAttribute('data-item')); }
 });
 detEl.addEventListener('click', function(ev){
   var b=ev.target.closest('[data-back]'); if(b){ back(); return; }
+  var dx=ev.target.closest('[data-dexitem]'); if(dx){ renderDexEntry(dx.getAttribute('data-dexitem')); return; }
+  var dop=ev.target.closest('[data-dexopen]'); if(dop){ var nm=dop.getAttribute('data-dexopen'); loadWiki(function(){ renderDexEntry(nm); }); return; }
+  var dk=ev.target.closest('[data-dex]'); if(dk){ openDex(); return; }
   var mo=ev.target.closest('[data-mob]'); if(mo){ goMob(mo.getAttribute('data-mob')); return; }
   var a=ev.target.closest('[data-item]'); if(a){ go(a.getAttribute('data-item')); }
 });
