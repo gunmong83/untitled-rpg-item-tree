@@ -1,68 +1,68 @@
 {
  "meta": {
-  "lastScanAt": "2026-12-16T09:15:00+09:00",
+  "lastScanAt": "2026-12-16T12:00:00+09:00",
   "lastResetSeenAt": "2026-12-15T14:48:32Z",
   "lastScannedReset": "2026-12-15T14:48:32Z",
-  "resetDetail": "12/15 23:48 KST 사이클 유지 — 공지 최신 14:48:32Z 그대로, 5채널 최고(最古) 스레드 14:48~14:50Z.",
+  "resetDetail": "12/15 23:48 KST 사이클 유지 — 공지 최신 14:48:32Z 그대로, 무기 14:50Z·스킬 14:51Z 최고(最古) 스레드. 악세·기타는 해당 시각 스레드가 삭제되어 더 최근 값(00:06Z·16:26Z).",
   "channels": {
    "무기": {
     "id": "1582408829617045554",
-    "threads": 279,
-    "messages": 7618,
+    "threads": 294,
+    "messages": 6441,
     "cursor": null,
     "done": true
    },
    "악세": {
     "id": "1582408858591174676",
-    "threads": 11,
-    "messages": 87,
+    "threads": 13,
+    "messages": 8,
     "cursor": null,
     "done": true
    },
    "스킬": {
     "id": "1582408895312429097",
-    "threads": 42,
-    "messages": 400,
+    "threads": 51,
+    "messages": 309,
     "cursor": null,
     "done": true
    },
    "기타": {
     "id": "1582408913251209339",
-    "threads": 244,
-    "messages": 3874,
+    "threads": 276,
+    "messages": 2473,
     "cursor": null,
     "done": true
    },
    "상점": {
     "id": "1581229481354330163",
     "threads": 87,
-    "messages": 5010,
+    "messages": 2273,
     "cursor": null,
     "done": true
    }
   },
   "scanned": {
-   "threadsTotal": 663,
-   "threadsActive": 254,
-   "messages": 16989,
-   "quotesNew": 159,
+   "threadsTotal": 721,
+   "threadsActive": 156,
+   "messages": 11502,
+   "quotesNew": 28,
    "dealsNew": 4
   },
   "unknownAliases": [
    "오웬의 빌딩",
    "마력 코어",
-   "심연 파편",
+   "심연 파편(심파)",
    "찬조껍",
    "저핵",
    "저껍",
    "칼상",
    "심파킷",
-   "고낚"
+   "고낚",
+   "메코",
+   "심흑",
+   "망기설"
   ],
-  "notes": [
-   "스레드 1건(1582537899415445574) 삭제됨(404) — 미수집 아님",
-   "ㄷ1 표기 방향은 품목 눈금으로 판정. 바닷물은 1개=12강방(NPC 판매가 312,500G=9.5강방 하한 근거), conflict 4건은 unitConflict 표시",
-   "골드 6런 연속 하락으로 33,000 → 30,000 적용"
-  ]
+  "quotesTotal": 3162,
+  "dealsTotal": 75
  }
 }
