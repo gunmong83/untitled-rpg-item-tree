@@ -751,6 +751,12 @@ function renderDexEntry(name){
   var h='<div class="wrap"><div class="crumb"><span class="back" data-dex="1">← 도감</span><span>'+esc(e.pg)+'</span></div>';
   h+='<h1>'+esc(e.t)+(e.lv?' <span class="chip">Lv'+e.lv+'</span>':'')+'</h1>';
   h+='<div class="sub" style="white-space:pre-wrap;line-height:1.7">'+linkify(e.b)+'</div>';
+  var _rel=(WIKI.entries||[]).filter(function(x){ return x.t!==e.t && x.b.indexOf(e.t)>=0; }).slice(0,14);
+  if(_rel.length){
+    h+='<h2>이 항목을 언급한 문서 <span class="chip">'+_rel.length+'</span></h2><div style="display:flex;flex-wrap:wrap;gap:6px">';
+    _rel.forEach(function(x){ h+='<button data-dexitem="'+esc(x.t)+'" style="font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer">'+esc(x.t)+'</button>'; });
+    h+='</div>';
+  }
   h+='<div class="note">출처: 나무위키 「제목 없는 RPG 게임/'+esc(e.pg)+'」. 값·수치는 위키 기준이며 게임 내 표시와 다를 수 있습니다.</div>';
   h+='</div>';
   detEl.innerHTML=h;
@@ -935,6 +941,7 @@ listEl.addEventListener('click', function(ev){
   if(ev.target.closest('[data-quotes]')){ state.view='quotes'; renderQuotes(); return; }
   if(ev.target.closest('[data-history]')){ state.view='history'; renderHistory(); return; }
   if(ev.target.closest('[data-dex]')){ state.view='dex'; openDex(); return; }
+  var _ld=ev.target.closest('[data-dexitem]'); if(_ld){ state.view='dex'; loadWiki(function(){ renderDexEntry(_ld.getAttribute('data-dexitem')); }); return; }
   var mb=ev.target.closest('[data-mob]'); if(mb){ goMob(mb.getAttribute('data-mob')); return; }
   var r=ev.target.closest('[data-item]'); if(r){ go(r.getAttribute('data-item')); }
 });
@@ -985,4 +992,23 @@ if(items.length){
   go(start);
 }
 
-</script></body></html>
+</script><div id="tipbox"></div>
+<style>#tipbox{position:fixed;z-index:99;max-width:380px;padding:8px 10px;border-radius:8px;background:#1f2430;color:#f2f3f5;font-size:12px;line-height:1.45;white-space:pre-wrap;pointer-events:none;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}</style>
+<script>
+(function(){
+  var box=document.getElementById('tipbox'); if(!box) return;
+  var cur=null;
+  function place(x,y){ var w=box.offsetWidth, h=box.offsetHeight; var L=x+14, T=y+14; if(L+w>innerWidth-8) L=x-w-14; if(T+h>innerHeight-8) T=y-h-14; box.style.left=Math.max(6,L)+'px'; box.style.top=Math.max(6,T)+'px'; }
+  document.addEventListener('mouseover', function(ev){
+    var el=ev.target.closest && ev.target.closest('#detail tr[title], #detail [data-tip]');
+    if(!el){ if(cur){ box.style.display='none'; cur=null; } return; }
+    var t=el.getAttribute('data-tip');
+    if(t===null){ t=el.getAttribute('title')||''; if(t) el.setAttribute('data-tip', t); el.removeAttribute('title'); }
+    if(!t){ box.style.display='none'; cur=null; return; }
+    cur=el; box.textContent=t; box.style.display='block'; place(ev.clientX, ev.clientY);
+  });
+  document.addEventListener('mousemove', function(ev){ if(cur && box.style.display==='block') place(ev.clientX, ev.clientY); });
+  document.addEventListener('mouseout', function(ev){ if(cur && !ev.relatedTarget) { box.style.display='none'; cur=null; } });
+})();
+</script>
+</body></html>
