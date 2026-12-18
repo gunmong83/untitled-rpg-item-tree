@@ -718,7 +718,7 @@ function loadWiki(cb){
   if(WIKI){ cb(); return; }
   if(WIKI_LOADING){ setTimeout(function(){ loadWiki(cb); },200); return; }
   WIKI_LOADING=true;
-  fetch('wiki.json?cb='+(+new Date())).then(function(r){ return r.json(); }).then(function(j){ WIKI=j; WIKI_LOADING=false; try{ renderList(); }catch(e){} cb(); })
+  fetch('wiki.json?cb='+(+new Date())).then(function(r){ return r.json(); }).then(function(j){ WIKI=j; WIKI_LOADING=false; try{ var _dp=document.querySelector('[data-dex] .pr'); if(_dp&&j.entries) _dp.textContent=j.entries.length; renderList(); }catch(e){} cb(); })
     .catch(function(){ WIKI_LOADING=false; detEl.innerHTML='<div class="wrap"><div class="empty">위키 데이터를 불러오지 못했습니다.</div></div>'; });
 }
 function openDex(){ 
