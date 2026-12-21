@@ -967,11 +967,11 @@ var rateEl=document.getElementById('rate');
  if(rateEl){
    rateEl.value=RATE;
    var _gr=(DB0.meta&&DB0.meta.goldRate)||null;
-   if(_gr){
-     var _tip='1강방 = '+_gr.value.toLocaleString()+'G ('+(_gr.asOf||'')+')\n'+(_gr.note||'')+'\n\n측정 근거\n'+(_gr.samples||[]).map(function(s){return '· '+s.date+'  '+s.v.toLocaleString()+'G  — '+s.txt;}).join('\n');
+   try{ if(_gr){
+     var _tip='1강방 = '+_gr.value.toLocaleString()+'G ('+(_gr.asOf||'')+')\n'+(_gr.note||'')+'\n\n측정 근거\n'+(_gr.samples||[]).map(function(s){return (s&&typeof s==='object')?('· '+(s.date||'')+'  '+(s.v!=null?Number(s.v).toLocaleString():'')+'G  — '+(s.txt||'')):('· '+String(s)+'G');}).join('\n');
      if(rateEl.parentNode) rateEl.parentNode.title=_tip;
      rateEl.title=_tip;
-   }
+   } }catch(e){}
    rateEl.addEventListener('change',function(){ var v=+rateEl.value; if(v>0){ RATE=v; LS.set('zgRate2',String(v)); if(state.view==='item') renderDetail(); else if(state.view==='mob') renderMob(state.mob); } });
  }
 
